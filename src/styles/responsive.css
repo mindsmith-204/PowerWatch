@@ -1,0 +1,594 @@
+/* ==========================================================================
+   PowerWatch 1.0 — Responsive layout
+   ========================================================================== */
+
+/* Keep KPI values and sparklines comfortably inside four-up cards */
+.kpi-value {
+  font-size: 30px;
+}
+
+.sparkline {
+  width: 76px;
+  height: 30px;
+}
+
+@media (max-width: 1320px) {
+  .voltage-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .voltage-left {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    align-items: start;
+    gap: 18px;
+  }
+
+  .voltage-left > .card:first-child {
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 1300px) {
+  .kpi-grid,
+  .voltage-stats,
+  .map-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1240px) {
+  .settings-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settings-side {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .settings-side-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1220px) {
+  .map-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .map-side {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .map-stage {
+    height: 620px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .tracker-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* With the sidebar present, the 8/4 split gets too narrow in this band */
+@media (min-width: 1081px) and (max-width: 1180px) {
+  .dash-span-8,
+  .dash-span-4 {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 1160px) {
+  .report-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .report-side {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .report-side > .safety-card {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Collapse navigation into a drawer ---------- */
+
+@media (max-width: 1080px) {
+  .sidebar {
+    width: min(300px, 86vw);
+    transform: translateX(-105%);
+    transition: transform 0.28s cubic-bezier(0.22, 0.8, 0.3, 1);
+    z-index: 70;
+  }
+
+  .sidebar-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-close {
+    display: grid;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: rgba(5, 12, 24, 0.56);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    cursor: pointer;
+    animation: fade-in 0.2s ease both;
+  }
+
+  .main-shell {
+    margin-left: 0;
+  }
+
+  .menu-button {
+    display: inline-flex;
+  }
+
+  .topbar {
+    padding: 0 24px;
+  }
+
+  .page-content {
+    padding: 24px 24px 42px;
+  }
+}
+
+@media (max-width: 980px) {
+  .voltage-left {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .voltage-left > .card:first-child {
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 980px) {
+  .dash-grid > * {
+    grid-column: span 12 !important;
+  }
+
+  .chart-box-lg,
+  .chart-box-md {
+    height: 290px;
+  }
+
+  .map-stage {
+    height: 560px;
+  }
+}
+
+@media (max-width: 900px) {
+  .dash-grid {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 980px) {
+  .voltage-left > .card:first-child {
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 820px) {
+  .settings-side {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .settings-side-card:last-child {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .page-content {
+    padding: 20px 18px 38px;
+  }
+
+  .topbar {
+    padding: 0 18px;
+  }
+
+  .report-side {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .map-side {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .map-stage {
+    height: 500px;
+  }
+
+  .settings-card-head .text-button {
+    margin-left: 52px;
+  }
+}
+
+@media (max-width: 700px) {
+  .settings-fields-three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topbar-date {
+    display: none;
+  }
+
+  .toast-stack {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-header {
+    gap: 13px;
+    margin-bottom: 16px;
+  }
+
+  .page-title {
+    font-size: 24px;
+  }
+
+  .page-subtitle {
+    font-size: 13px;
+  }
+
+  .page-header-actions {
+    width: 100%;
+  }
+
+  .card-header {
+    padding: 17px 16px 0;
+  }
+
+  .card-body {
+    padding: 15px 16px 18px;
+  }
+
+  .form-card-head {
+    padding: 17px 16px 14px;
+  }
+
+  .side-card .card-header,
+  .map-side-card .card-header,
+  .log-card .card-header,
+  .threshold-card .card-header,
+  .settings-side-card .card-header {
+    padding: 16px 16px 0;
+  }
+
+  .side-card .card-body,
+  .map-side-card .card-body,
+  .threshold-card .card-body,
+  .settings-side-card .card-body {
+    padding: 13px 16px 17px;
+  }
+
+  .log-toolbar {
+    padding: 10px 16px;
+  }
+
+  .tracker-toolbar {
+    padding: 12px 14px;
+  }
+
+  .toolbar-selects {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .search-wrap {
+    max-width: none;
+    flex-basis: 100%;
+  }
+
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .choice-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settings-savebar {
+    position: static;
+  }
+
+  .settings-savebar-actions {
+    width: 100%;
+  }
+
+  .settings-savebar-actions .btn {
+    flex: 1;
+  }
+
+  .incident-drawer {
+    width: 100vw;
+  }
+
+  .drawer-header {
+    padding: 18px 18px 19px;
+  }
+
+  .drawer-body {
+    padding: 17px 16px 24px;
+  }
+
+  .drawer-header h2 {
+    font-size: 21px;
+  }
+
+  .topbar {
+    height: 60px;
+    padding: 0 16px;
+  }
+
+  .topbar-crumb,
+  .topbar-context > svg {
+    display: none;
+  }
+
+  .topbar-current {
+    font-size: 12px;
+  }
+
+  .topbar-cta {
+    padding: 0 10px;
+    font-size: 11.5px;
+  }
+
+  .map-stage {
+    height: 460px;
+  }
+
+  .map-legend {
+    left: 10px;
+    bottom: 12px;
+    max-width: 206px;
+    padding: 9px 10px;
+    gap: 5px;
+  }
+
+  .map-legend-item {
+    font-size: 9.5px;
+  }
+
+  .map-overlay-top {
+    top: 10px;
+    left: 10px;
+  }
+
+  .map-chip {
+    padding: 6px 10px;
+    font-size: 10.5px;
+  }
+
+  .recent-table thead th:first-child,
+  .recent-table tbody td:first-child {
+    padding-left: 16px;
+  }
+
+  .recent-table thead th:last-child,
+  .recent-table tbody td:last-child {
+    padding-right: 16px;
+  }
+
+  .chart-legend {
+    gap: 5px 11px;
+  }
+}
+
+@media (max-width: 560px) {
+  .page-content {
+    padding: 18px 14px 34px;
+  }
+
+  .topbar {
+    padding: 0 12px;
+  }
+
+  .kpi-grid,
+  .voltage-stats,
+  .map-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .kpi-card {
+    min-height: 148px;
+  }
+
+  .tracker-tabs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .status-tab {
+    padding: 11px 13px;
+  }
+
+  .status-tab-hint {
+    display: none;
+  }
+
+  .settings-fields-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .report-form-card > form {
+    padding: 18px 16px 20px;
+  }
+
+  .success-panel {
+    padding: 24px 18px 24px;
+  }
+
+  .success-panel h2 {
+    font-size: 22px;
+  }
+
+  .success-actions {
+    width: 100%;
+  }
+
+  .success-actions .btn {
+    flex: 1;
+  }
+
+  .drawer-meta-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .map-stage {
+    height: 430px;
+  }
+
+  .settings-card-head {
+    padding: 17px 16px 14px;
+  }
+
+  .settings-card-head .text-button {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .settings-card .card-body {
+    padding: 15px 16px 18px;
+  }
+
+  .coverage-summary {
+    gap: 6px;
+  }
+
+  .coverage-summary > div {
+    padding: 8px;
+  }
+
+  .coverage-summary strong {
+    font-size: 15px;
+  }
+
+  .segmented button {
+    padding: 0 10px;
+  }
+
+  .simulate-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .simulate-row .btn {
+    width: 100%;
+  }
+
+  .threshold-grid {
+    gap: 6px;
+  }
+
+  .threshold-grid > div {
+    padding: 8px 9px;
+  }
+
+  .form-actions {
+    align-items: stretch;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+  }
+
+  .log-toolbar {
+    align-items: flex-start;
+  }
+
+  .log-toolbar-right {
+    width: 100%;
+  }
+
+  .log-toolbar-right .select {
+    flex: 1;
+    min-width: 130px;
+  }
+
+  .pulse-list {
+    max-height: 420px;
+  }
+
+  .dashboard-footer-note {
+    font-size: 10.5px;
+  }
+
+  .chart-box-lg,
+  .chart-box-md {
+    height: 260px;
+  }
+
+  .timeline-head {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .timeline-head span {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 400px) {
+  .success-summary-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .success-summary-row strong {
+    text-align: left;
+  }
+
+  .success-actions .btn {
+    flex-basis: 100%;
+  }
+
+  .map-legend {
+    max-width: 178px;
+  }
+
+  .topbar-current {
+    max-width: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "when": "2026-12-22T16:39:28.086Z",
+  "results": [
+    {
+      "name": "Demo reset restores default settings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Seeded 10 Kumasi communities",
+      "ok": true,
+      "detail": "Adum, Ahodwo, Asokwa, Atonsu, Ayeduase, Bantama, Kotei, Nhyiaeso, Suame, Tafo"
+    },
+    {
+      "name": "Baseline dashboard counts (39 outages / 10 communities / 131 voltage flags)",
+      "ok": true,
+      "detail": "{\"outages\":39,\"affected\":10,\"abnormal\":131,\"recurring\":5}"
+    },
+    {
+      "name": "Dashboard KPI cards render",
+      "ok": true,
+      "detail": "39 | 10 / 10 | 2h 33m | 131"
+    },
+    {
+      "name": "Dashboard Chart.js canvases render",
+      "ok": true,
+      "detail": "3 chart canvases (line, doughnut, bar) + sparkline SVG"
+    },
+    {
+      "name": "Dashboard 7-day period recalculates",
+      "ok": true,
+      "detail": "30d total=39 â†’ 7d total=14"
+    },
+    {
+      "name": "Incident drawer opens from dashboard table",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Outage report success panel shown",
+      "ok": true,
+      "detail": "REPORT RECEIVED Thank you for reporting Your community report for Adum has been recorded as incident #PW-0051. Status Reported Community Adum Interrup"
+    },
+    {
+      "name": "New outage persisted as Reported with community details",
+      "ok": true,
+      "detail": "id=51 status=Reported started=2026-12-22T16:08:00.000Z"
+    },
+    {
+      "name": "Success CTA deep-links to the new incident in the tracker",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Status moved to Under investigation with investigation note",
+      "ok": true,
+      "detail": "investigationNote=\"Technician dispatched to the Adum market substation.\""
+    },
+    {
+      "name": "Status moved to Resolved with resolution timestamp, note and computed duration",
+      "ok": true,
+      "detail": "resolvedAt=2026-12-22T16:38:14.739Z duration=30min note=\"Failed jumper replaced by the technical team; supply restored.\""
+    },
+    {
+      "name": "Resolution timestamp is after report timestamp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Timeline shows all three stages with duration",
+      "ok": true,
+      "detail": "Report submitted JUST NOW 22 Dec 2026, 16:38 · Community report logged by E2E Tester. || Under investigation COMPLETED Technician dispatched to the Adum market substation. || Resolved JUST NOW 22 Dec 2026, 16:38 · Failed jumper replaced by the technical team; "
+    },
+    {
+      "name": "Reopen clears resolution timestamp",
+      "ok": true,
+      "detail": "status=Reported resolvedAt=null"
+    },
+    {
+      "name": "Tracker tab filter shows Reported incidents",
+      "ok": true,
+      "detail": "2 rows after adding & resolving test report"
+    },
+    {
+      "name": "Tracker search filters by text",
+      "ok": true,
+      "detail": "9 rows match \"Suame\""
+    },
+    {
+      "name": "Manual voltage 191.5 V flagged as low (unverified community report)",
+      "ok": true,
+      "detail": "191.5 V Â· Low voltage Bantama Â· Flagged for further investigation."
+    },
+    {
+      "name": "Manual reading stored as source=manual, unverified, status low",
+      "ok": true,
+      "detail": "{\"id\":810,\"communityId\":5,\"communityName\":\"Bantama\",\"voltage\":191.5,\"measuredAt\":\"2026-12-22T16:38:00.000Z\",\"source\":\"manual\",\"deviceId\":null,\"notes\":\"Wall socket reading during the evening dip (E2E test).\",\"createdAt\":\"2026-12-22T16:38:19.692Z\",\"verified\":false,\"verification\":\"Community report (unverified)\",\"status\":\"low\",\"abnormal\":true,\"deviationPct\":-16.7,\"limits\":{\"nominal\":230,\"low\":207,\"high\":253}}"
+    },
+    {
+      "name": "Simulated sensor reading rendered with sensor label",
+      "ok": true,
+      "detail": "226.7 V Normal Tafo Â· PW-KUM-06 Â· just now"
+    },
+    {
+      "name": "Simulated reading stored as verified sensor measurement",
+      "ok": true,
+      "detail": "{\"id\":811,\"deviceId\":\"PW-KUM-06\",\"voltage\":226.7,\"status\":\"normal\",\"community\":\"Tafo\"}"
+    },
+    {
+      "name": "Flagged-only filter shows only abnormal readings",
+      "ok": true,
+      "detail": "25 flagged rows visible"
+    },
+    {
+      "name": "Reading log paginates (25 -> 50 rows via Show more)",
+      "ok": true,
+      "detail": "25 -> 50"
+    },
+    {
+      "name": "Map renders hotspots, recurring pulse, unverified triangles and verified sensor diamonds",
+      "ok": true,
+      "detail": "{\"hotspots\":10,\"recurring\":6,\"manual\":23,\"sensors\":7,\"tiles\":12,\"chips\":10}"
+    },
+    {
+      "name": "OpenStreetMap tiles loaded",
+      "ok": true,
+      "detail": "12 tiles"
+    },
+    {
+      "name": "Community popup opens with unverified label",
+      "ok": true,
+      "detail": "Adum Community outage hotspot · last 30 days 67 AT RISK OUTAGE REPORTS 3 OPEN NOW 0 AVG. DURATION 1h 51m VOLTAGE FLAGS — Recurring problem 3 reports in the last 30 days No verified sensor station Read"
+    },
+    {
+      "name": "Layer toggle hides community voltage reports",
+      "ok": true,
+      "detail": "triangles=0"
+    },
+    {
+      "name": "Invalid voltage limit is rejected client-side",
+      "ok": true,
+      "detail": "upper/nominal=230/253, low stored=207"
+    },
+    {
+      "name": "Limit validation message shown",
+      "ok": true,
+      "detail": "Lower limit must be below the nominal voltage."
+    },
+    {
+      "name": "Save bar reflects unsaved changes",
+      "ok": true,
+      "detail": "settings-savebar settings-savebar-dirty"
+    },
+    {
+      "name": "Settings save persists recurring threshold = 6",
+      "ok": true,
+      "detail": "threshold=6"
+    },
+    {
+      "name": "Analytics recompute after threshold change (5 to 3 recurring communities)",
+      "ok": true,
+      "detail": "recurring communities at threshold 3 vs 6: 5 -> 3"
+    },
+    {
+      "name": "Reset demo data restores dataset and settings from the UI",
+      "ok": true,
+      "detail": "threshold=3 totalOutages=39"
+    },
+    {
+      "name": "Unknown route renders friendly 404 inside layout",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JSON export endpoint returns full dataset",
+      "ok": true,
+      "detail": "outages=50 readings=809"
+    },
+    {
+      "name": "No horizontal page overflow at 360â€“1440 px across all six pages",
+      "ok": true,
+      "detail": "36 page/width combinations clean"
+    },
+    {
+      "name": "No uncaught runtime errors or console errors during the run",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Final dataset reset to pristine seed state",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "consoleErrors": []
+}

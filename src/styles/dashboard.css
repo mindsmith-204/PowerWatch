@@ -1,0 +1,764 @@
+/* ==========================================================================
+   PowerWatch 1.0 — Analytics dashboard
+   ========================================================================== */
+
+.dashboard-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -6px 0 14px;
+}
+
+.updated-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.updated-note svg {
+  color: #f59e0b;
+}
+
+.refreshing-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #1d4ed8;
+}
+
+.dashboard-skeleton .kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---------- KPI grid ---------- */
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.kpi-card {
+  --kpi-accent: #ea580c;
+  --kpi-soft: #fff7ed;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 172px;
+  padding: 18px 19px 17px;
+  overflow: hidden;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--kpi-accent), transparent 86%);
+  opacity: 0.85;
+}
+
+.kpi-card::after {
+  content: '';
+  position: absolute;
+  right: -36px;
+  top: -42px;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--kpi-soft) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(13, 26, 46, 0.04), 0 24px 44px -26px rgba(13, 26, 46, 0.3);
+}
+
+.kpi-coral {
+  --kpi-accent: #ea580c;
+  --kpi-soft: #ffedd5;
+}
+
+.kpi-blue {
+  --kpi-accent: #2563eb;
+  --kpi-soft: #dbeafe;
+}
+
+.kpi-amber {
+  --kpi-accent: #d97706;
+  --kpi-soft: #fef3c7;
+}
+
+.kpi-violet {
+  --kpi-accent: #7c3aed;
+  --kpi-soft: #ede9fe;
+}
+
+.kpi-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.kpi-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--kpi-soft);
+  color: var(--kpi-accent);
+  flex-shrink: 0;
+}
+
+.kpi-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.kpi-value-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 38px;
+}
+
+.kpi-value {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-value-suffix {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--muted-2);
+}
+
+.sparkline {
+  flex-shrink: 0;
+  opacity: 0.9;
+  margin-bottom: 2px;
+}
+
+.kpi-meta {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.kpi-meta-strong {
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.kpi-progress {
+  position: relative;
+  z-index: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: #eef2f7;
+  overflow: hidden;
+}
+
+.kpi-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #60a5fa, #2563eb);
+}
+
+.kpi-split {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: auto;
+}
+
+.kpi-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.kpi-chip-low {
+  color: #1d4ed8;
+  background: #eff6ff;
+  border-color: #dbeafe;
+}
+
+.kpi-chip-high {
+  color: #be123c;
+  background: #fff1f2;
+  border-color: #ffe4e6;
+}
+
+.kpi-chip-neutral {
+  color: #475569;
+  background: #f1f5f9;
+  border-color: #e7edf5;
+}
+
+/* ---------- Dashboard grid ---------- */
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.dash-span-8 {
+  grid-column: span 8;
+}
+
+.dash-span-6 {
+  grid-column: span 6;
+}
+
+.dash-span-4 {
+  grid-column: span 4;
+}
+
+.chart-box {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.chart-box-lg {
+  height: 300px;
+}
+
+.chart-box-md {
+  height: 318px;
+}
+
+.chart-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding-top: 3px;
+}
+
+.chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 550;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.chart-legend-line {
+  display: inline-block;
+  width: 16px;
+  height: 0;
+  border-top: 2.5px solid #f59e0b;
+  border-radius: 2px;
+}
+
+.chart-legend-line.legend-green {
+  border-top-color: #10b981;
+}
+
+.chart-legend-line.dashed {
+  border-top-style: dashed;
+}
+
+.chart-legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+}
+
+.legend-rose {
+  background: #f43f5e;
+}
+
+.legend-navy {
+  background: #1e3a5f;
+}
+
+/* ---------- Incident status mix ---------- */
+
+.status-mix {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.donut-wrap {
+  position: relative;
+  width: 174px;
+  height: 174px;
+  flex-shrink: 0;
+}
+
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.donut-center strong {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1.05;
+}
+
+.donut-center span {
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.status-legend {
+  list-style: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.status-legend li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.status-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-legend-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.status-legend-text span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  line-height: 1.3;
+}
+
+.status-legend-text small {
+  font-size: 10.5px;
+  color: var(--muted-2);
+  line-height: 1.35;
+}
+
+.status-legend li > strong {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.status-foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line-2);
+}
+
+.status-foot-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #c2410c;
+}
+
+/* ---------- Recurring communities ---------- */
+
+.recurring-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.recurring-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 8px;
+  border-radius: 12px;
+  transition: background 0.15s ease;
+}
+
+.recurring-item:hover {
+  background: #f8fafc;
+}
+
+.recurring-rank {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 8px;
+  background: #fff7e6;
+  border: 1px solid #fde8bd;
+  color: #b45309;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.recurring-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.recurring-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.recurring-top strong {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.recurring-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.recurring-meta strong {
+  color: var(--ink-2);
+  font-weight: 700;
+}
+
+.reliability-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: #eef2f7;
+  overflow: hidden;
+}
+
+.reliability-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.5s ease;
+}
+
+.reliability-bar-light {
+  background: #eef2f7;
+}
+
+/* ---------- Recent incident table ---------- */
+
+.recent-table {
+  min-width: 620px;
+}
+
+.recent-table thead th {
+  padding: 10px 14px;
+}
+
+.recent-table thead th:first-child,
+.recent-table tbody td:first-child {
+  padding-left: 22px;
+}
+
+.recent-table thead th:last-child,
+.recent-table tbody td:last-child {
+  padding-right: 22px;
+}
+
+.recent-table tbody td {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.cell-community {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.community-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+  flex-shrink: 0;
+}
+
+.cell-description {
+  display: block;
+  max-width: 270px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.cell-time {
+  font-size: 11.5px;
+  font-weight: 550;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.cell-duration {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ink-2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Voltage watch panel ---------- */
+
+.voltage-period-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 13px;
+}
+
+.voltage-period-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: #f8fafc;
+  border: 1px solid var(--line-2);
+}
+
+.voltage-period-summary strong {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.voltage-period-summary strong small {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 550;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.voltage-watch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.voltage-watch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 8px;
+  margin: 0 -8px;
+  border-radius: 11px;
+  transition: background 0.15s ease;
+}
+
+.voltage-watch-row:hover {
+  background: #f8fafc;
+}
+
+.voltage-watch-row.is-abnormal {
+  background: rgba(255, 241, 242, 0.7);
+}
+
+.voltage-watch-main {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.voltage-device-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.is-abnormal .voltage-device-icon {
+  background: #ffe4e6;
+  color: #e11d48;
+}
+
+.voltage-watch-main > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.voltage-watch-main strong {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.voltage-watch-main small {
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+}
+
+.voltage-watch-reading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.voltage-watch-value {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 750;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.voltage-watch-reading .badge {
+  padding: 2px 7px;
+  font-size: 9.5px;
+  gap: 4px;
+}
+
+.voltage-watch-reading .badge-dot {
+  width: 5px;
+  height: 5px;
+}
+
+.voltage-watch-link {
+  margin-top: 13px;
+}
+
+/* ---------- Footer note ---------- */
+
+.dashboard-footer-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.dashboard-footer-note svg {
+  margin-top: 1px;
+  color: #d97706;
+  flex-shrink: 0;
+}
